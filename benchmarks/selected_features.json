@@ -1,0 +1,398 @@
+{
+  "source_dataset": "benchmarks\\raw\\smart_grid\\SmartGrid_FL_Final_Dataset.csv",
+  "target_column": "Fault Severity",
+  "target_mapping": {
+    "Low": 0,
+    "Medium": 1,
+    "High": 2
+  },
+  "split_strategy": "chronological_80_19",
+  "train_rows": 3200,
+  "test_rows": 800,
+  "cleaning_rules": [
+    {
+      "rule": "missing_value_check",
+      "detail": "Checked 4000x22 table; found 0 missing values (0.0%)."
+    },
+    {
+      "rule": "parse_timestamp",
+      "detail": "Parsed Timestamp to datetime64[ns]; invalid/dropped=0."
+    },
+    {
+      "rule": "duplicate_check",
+      "detail": "Exact row duplicates=0; (Timestamp, Client ID) duplicates=0."
+    },
+    {
+      "rule": "chronological_sort",
+      "detail": "Sorted rows chronologically by (Timestamp, Client ID) for leak-free temporal split."
+    },
+    {
+      "rule": "physical_range_audit",
+      "detail": "Verified physical ranges on key telemetry columns; violations={'Voltage Magnitude (V)': 0, 'Current Magnitude (A)': 0, 'Active Power (kW)': 0, 'Power Factor': 0, 'Temperature Value (\u00b0C)': 0, 'Humidity Level (%)': 0, 'Solar Irradiance (W/m\u00b2)': 0}."
+    }
+  ],
+  "extracted_feature_count": 39,
+  "selected_feature_count": 51,
+  "dropped_feature_count": 10,
+  "selected_features": [
+    "Grid Stability Index",
+    "Reactive_to_Active_Ratio",
+    "Grid_Stability_Index_diff1",
+    "Load Demand (kW)",
+    "Frequency Variation (Hz)",
+    "Grid_Stability_Index_roll3_mean",
+    "Power_Factor_diff1",
+    "Power_Factor_roll3_mean",
+    "Grid_Stability_Index_roll6_mean",
+    "Reactive Power (kVAR)",
+    "Voltage Deviation",
+    "Power_Factor_roll6_mean",
+    "Active Power (kW)",
+    "Frequency_Variation_roll3_std",
+    "Power_to_Load_Ratio",
+    "Current Imbalance (%)",
+    "Frequency_Variation_diff1",
+    "Renewable Contribution (%)",
+    "Line_Loss_Ratio",
+    "Power_Factor_roll3_std",
+    "Solar_Irradiance_roll6_mean",
+    "Humidity Level (%)",
+    "Grid_Stability_Index_roll3_std",
+    "Solar Irradiance (W/m\u00b2)",
+    "Frequency_Variation_roll3_mean",
+    "Line Loss (kW)",
+    "Frequency_Variation_roll6_mean",
+    "Solar_Irradiance_diff1",
+    "Temperature_Value_roll6_mean",
+    "Current Magnitude (A)",
+    "Temperature_Value_diff1",
+    "Active_Power_roll6_mean",
+    "Solar_Irradiance_roll3_mean",
+    "Voltage_Magnitude_roll3_mean",
+    "Voltage_Magnitude_diff1",
+    "Voltage_Magnitude_roll3_std",
+    "Temperature_Value_roll3_mean",
+    "Current_Magnitude_diff1",
+    "Solar_Irradiance_roll3_std",
+    "Active_Power_diff1",
+    "Temperature_Value_roll3_std",
+    "Wind Speed (m/s)",
+    "Voltage_Magnitude_roll6_mean",
+    "Current_Magnitude_roll3_std",
+    "Energy Consumption (kWh)",
+    "Current_Magnitude_roll6_mean",
+    "Current_Magnitude_roll3_mean",
+    "Active_Power_roll3_mean",
+    "Active_Power_roll3_std",
+    "Temp_Humidity_Index",
+    "Temperature Value (\u00b0C)"
+  ],
+  "feature_ranking": [
+    {
+      "feature": "Grid Stability Index",
+      "mutual_info": 0.356711,
+      "rf_importance": 0.278133,
+      "combined_score": 1.0
+    },
+    {
+      "feature": "Reactive_to_Active_Ratio",
+      "mutual_info": 0.290262,
+      "rf_importance": 0.106429,
+      "combined_score": 0.598186
+    },
+    {
+      "feature": "Grid_Stability_Index_diff1",
+      "mutual_info": 0.116005,
+      "rf_importance": 0.063859,
+      "combined_score": 0.277403
+    },
+    {
+      "feature": "Load Demand (kW)",
+      "mutual_info": 0.068557,
+      "rf_importance": 0.080196,
+      "combined_score": 0.240265
+    },
+    {
+      "feature": "Frequency Variation (Hz)",
+      "mutual_info": 0.06091,
+      "rf_importance": 0.055765,
+      "combined_score": 0.185626
+    },
+    {
+      "feature": "Grid_Stability_Index_roll3_mean",
+      "mutual_info": 0.065055,
+      "rf_importance": 0.038457,
+      "combined_score": 0.16032
+    },
+    {
+      "feature": "Power_Factor_diff1",
+      "mutual_info": 0.092299,
+      "rf_importance": 0.014885,
+      "combined_score": 0.156133
+    },
+    {
+      "feature": "Power_Factor_roll3_mean",
+      "mutual_info": 0.049861,
+      "rf_importance": 0.009792,
+      "combined_score": 0.087493
+    },
+    {
+      "feature": "Grid_Stability_Index_roll6_mean",
+      "mutual_info": 0.033422,
+      "rf_importance": 0.015959,
+      "combined_score": 0.075537
+    },
+    {
+      "feature": "Reactive Power (kVAR)",
+      "mutual_info": 0.042833,
+      "rf_importance": 0.007752,
+      "combined_score": 0.073975
+    },
+    {
+      "feature": "Voltage Deviation",
+      "mutual_info": 0.01621,
+      "rf_importance": 0.01563,
+      "combined_score": 0.05082
+    },
+    {
+      "feature": "Power_Factor_roll6_mean",
+      "mutual_info": 0.026135,
+      "rf_importance": 0.005836,
+      "combined_score": 0.047125
+    },
+    {
+      "feature": "Active Power (kW)",
+      "mutual_info": 0.027287,
+      "rf_importance": 0.004862,
+      "combined_score": 0.046988
+    },
+    {
+      "feature": "Frequency_Variation_roll3_std",
+      "mutual_info": 0.017531,
+      "rf_importance": 0.011889,
+      "combined_score": 0.045945
+    },
+    {
+      "feature": "Power_to_Load_Ratio",
+      "mutual_info": 0.017178,
+      "rf_importance": 0.010335,
+      "combined_score": 0.042658
+    },
+    {
+      "feature": "Current Imbalance (%)",
+      "mutual_info": 0.022395,
+      "rf_importance": 0.003991,
+      "combined_score": 0.038566
+    },
+    {
+      "feature": "Frequency_Variation_diff1",
+      "mutual_info": 0.011373,
+      "rf_importance": 0.012537,
+      "combined_score": 0.038479
+    },
+    {
+      "feature": "Renewable Contribution (%)",
+      "mutual_info": 0.019789,
+      "rf_importance": 0.00344,
+      "combined_score": 0.033923
+    },
+    {
+      "feature": "Line_Loss_Ratio",
+      "mutual_info": 0.015029,
+      "rf_importance": 0.005293,
+      "combined_score": 0.030582
+    },
+    {
+      "feature": "Power_Factor_roll3_std",
+      "mutual_info": 0.014491,
+      "rf_importance": 0.005233,
+      "combined_score": 0.02972
+    },
+    {
+      "feature": "Solar_Irradiance_roll6_mean",
+      "mutual_info": 0.011974,
+      "rf_importance": 0.004582,
+      "combined_score": 0.025021
+    },
+    {
+      "feature": "Humidity Level (%)",
+      "mutual_info": 0.009258,
+      "rf_importance": 0.003726,
+      "combined_score": 0.019674
+    },
+    {
+      "feature": "Grid_Stability_Index_roll3_std",
+      "mutual_info": 0.003148,
+      "rf_importance": 0.008026,
+      "combined_score": 0.018842
+    },
+    {
+      "feature": "Solar Irradiance (W/m\u00b2)",
+      "mutual_info": 0.007967,
+      "rf_importance": 0.003644,
+      "combined_score": 0.017718
+    },
+    {
+      "feature": "Frequency_Variation_roll3_mean",
+      "mutual_info": 0.0,
+      "rf_importance": 0.00794,
+      "combined_score": 0.014274
+    },
+    {
+      "feature": "Line Loss (kW)",
+      "mutual_info": 0.004353,
+      "rf_importance": 0.004378,
+      "combined_score": 0.013972
+    },
+    {
+      "feature": "Frequency_Variation_roll6_mean",
+      "mutual_info": 0.001891,
+      "rf_importance": 0.005805,
+      "combined_score": 0.013086
+    },
+    {
+      "feature": "Solar_Irradiance_diff1",
+      "mutual_info": 0.003952,
+      "rf_importance": 0.00411,
+      "combined_score": 0.012928
+    },
+    {
+      "feature": "Temperature_Value_roll6_mean",
+      "mutual_info": 0.003723,
+      "rf_importance": 0.004191,
+      "combined_score": 0.012752
+    },
+    {
+      "feature": "Current Magnitude (A)",
+      "mutual_info": 0.003334,
+      "rf_importance": 0.004151,
+      "combined_score": 0.012135
+    },
+    {
+      "feature": "Temperature_Value_diff1",
+      "mutual_info": 0.003153,
+      "rf_importance": 0.004231,
+      "combined_score": 0.012025
+    },
+    {
+      "feature": "Active_Power_roll6_mean",
+      "mutual_info": 0.003293,
+      "rf_importance": 0.004057,
+      "combined_score": 0.011909
+    },
+    {
+      "feature": "Solar_Irradiance_roll3_mean",
+      "mutual_info": 0.002325,
+      "rf_importance": 0.003711,
+      "combined_score": 0.009929
+    },
+    {
+      "feature": "Voltage_Magnitude_roll3_mean",
+      "mutual_info": 0.0,
+      "rf_importance": 0.004675,
+      "combined_score": 0.008405
+    },
+    {
+      "feature": "Voltage_Magnitude_diff1",
+      "mutual_info": 0.0,
+      "rf_importance": 0.004603,
+      "combined_score": 0.008274
+    },
+    {
+      "feature": "Voltage_Magnitude_roll3_std",
+      "mutual_info": 0.0,
+      "rf_importance": 0.004586,
+      "combined_score": 0.008244
+    },
+    {
+      "feature": "Temperature_Value_roll3_mean",
+      "mutual_info": 0.000316,
+      "rf_importance": 0.004177,
+      "combined_score": 0.007951
+    },
+    {
+      "feature": "Current_Magnitude_diff1",
+      "mutual_info": 0.0,
+      "rf_importance": 0.004299,
+      "combined_score": 0.007729
+    },
+    {
+      "feature": "Solar_Irradiance_roll3_std",
+      "mutual_info": 0.0,
+      "rf_importance": 0.004226,
+      "combined_score": 0.007598
+    },
+    {
+      "feature": "Active_Power_diff1",
+      "mutual_info": 0.0,
+      "rf_importance": 0.004113,
+      "combined_score": 0.007393
+    },
+    {
+      "feature": "Temperature_Value_roll3_std",
+      "mutual_info": 0.0,
+      "rf_importance": 0.004106,
+      "combined_score": 0.007381
+    },
+    {
+      "feature": "Wind Speed (m/s)",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003986,
+      "combined_score": 0.007166
+    },
+    {
+      "feature": "Voltage_Magnitude_roll6_mean",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003848,
+      "combined_score": 0.006917
+    },
+    {
+      "feature": "Current_Magnitude_roll3_std",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003694,
+      "combined_score": 0.006641
+    },
+    {
+      "feature": "Energy Consumption (kWh)",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003642,
+      "combined_score": 0.006546
+    },
+    {
+      "feature": "Current_Magnitude_roll6_mean",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003639,
+      "combined_score": 0.006541
+    },
+    {
+      "feature": "Current_Magnitude_roll3_mean",
+      "mutual_info": 0.000504,
+      "rf_importance": 0.003189,
+      "combined_score": 0.006439
+    },
+    {
+      "feature": "Active_Power_roll3_mean",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003456,
+      "combined_score": 0.006213
+    },
+    {
+      "feature": "Active_Power_roll3_std",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003448,
+      "combined_score": 0.006199
+    },
+    {
+      "feature": "Temp_Humidity_Index",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003431,
+      "combined_score": 0.006168
+    },
+    {
+      "feature": "Temperature Value (\u00b0C)",
+      "mutual_info": 0.0,
+      "rf_importance": 0.003359,
+      "combined_score": 0.006039
+    }
+  ]
+}

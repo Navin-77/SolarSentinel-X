@@ -1,0 +1,7 @@
+feature_group,smart_grid_col,esp32_col,mapping_type,sg_train_mean,sg_train_std,sg_train_median,sg_train_iqr,esp32_mean,esp32_std,esp32_median,esp32_iqr,esp32_z_pos_mean,esp32_iqr_pos_median,mean_shift,iqr_shift,ks_stat,ks_pvalue,tier_classification_status
+Temperature (Ambient),Temperature Value (°C),DHT22_Temperature,Direct (°C vs °C),32.2392,7.1178,32.1608,12.2065,29.6671,0.1111,29.7,0.1,-0.3614,-0.2016,-2.5721,-12.1065,0.582,1.499e-23,UNVERIFIED_SKIPPED
+Temperature (Panel/Derived),Temperature Value (°C),DS18B20_Temperature,Proxy (°C vs °C),32.2392,7.1178,32.1608,12.2065,28.5484,0.0874,28.5743,0.0786,-0.5185,-0.2938,-3.6908,-12.1279,0.6332,2.449e-28,UNVERIFIED_SKIPPED
+Humidity,Humidity Level (%),DHT22_Humidity,Direct (% vs %),59.8042,17.2555,59.8896,29.5331,62.6644,0.8187,63.1,1.6,0.1658,0.1087,2.8602,-27.9331,0.5108,7.417e-18,UNVERIFIED_SKIPPED
+Solar / Irradiance,Solar Irradiance (W/m²),LDR,Proxy (W/m² vs ADC 0-4095),500.6367,291.0473,494.8611,512.272,882.5342,73.5566,874.0,14.0,1.3121,0.7401,381.8976,-498.272,0.8395,1.181e-56,UNVERIFIED_SKIPPED
+Current,Current Magnitude (A),Solar_Current,Proxy (AC A vs DC A),14.8564,4.935,14.8177,6.8553,0.0003,0.0004,0.0002,0.0007,-3.0104,-2.1615,-14.8561,-6.8546,1.0,5.123e-158,UNVERIFIED_SKIPPED
+Power,Active Power (kW),Solar_Power,Proxy (AC kW vs DC W),2.9091,1.0241,2.8709,1.3915,0.0,0.0,0.0,0.0,-2.8408,-2.0631,-2.9091,-1.3915,1.0,5.123e-158,UNVERIFIED_SKIPPED

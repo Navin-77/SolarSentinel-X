@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Literature-grounded tier criteria for SmartGrid_FL_Final_Dataset and SolarSentinel-X telemetry. Fill null bounds from your target IEEE/Scopus reference and set status to VERIFIED before running final benchmark evaluation.",
+  "required_smart_grid_features": [
+    "Grid Status",
+    "Fault Severity",
+    "Voltage Magnitude (V)",
+    "Frequency Variation (Hz)",
+    "Power Factor",
+    "Temperature Value (°C)",
+    "Humidity Level (%)",
+    "Solar Irradiance (W/m²)"
+  ],
+  "required_solarsentinel_features": [
+    "LDR",
+    "DHT22_Temperature",
+    "DHT22_Humidity",
+    "DS18B20_Temperature",
+    "Solar_Voltage",
+    "Solar_Current",
+    "Solar_Power",
+    "Battery_Voltage",
+    "Battery_Current",
+    "Battery_Power"
+  ],
+  "tiers": {
+    "GOOD_NORMAL": {
+      "smart_grid": {
+        "Grid Status": {
+          "type": "categorical",
+          "allowed_labels": ["Normal"],
+          "units": "categorical",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "Observed label in SmartGrid_FL_Final_Dataset.csv",
+          "status": "VERIFIED"
+        },
+        "Fault Severity": {
+          "type": "categorical",
+          "allowed_labels": ["Low"],
+          "units": "categorical",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "Observed label in SmartGrid_FL_Final_Dataset.csv",
+          "status": "VERIFIED"
+        },
+        "Voltage Magnitude (V)": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Frequency Variation (Hz)": {
+          "units": "Hz",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Power Factor": {
+          "units": "dimensionless",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Temperature Value (°C)": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Humidity Level (%)": {
+          "units": "%",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar Irradiance (W/m²)": {
+          "units": "W/m²",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        }
+      },
+      "solarsentinel_x": {
+        "LDR": {
+          "units": "ADC (0-4095)",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DHT22_Temperature": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DHT22_Humidity": {
+          "units": "%",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DS18B20_Temperature": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Voltage": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Current": {
+          "units": "A",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Power": {
+          "units": "W",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Voltage": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Current": {
+          "units": "A",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Power": {
+          "units": "W",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        }
+      }
+    },
+    "WARNING": {
+      "smart_grid": {
+        "Grid Status": {
+          "type": "categorical",
+          "allowed_labels": ["Low Power Factor"],
+          "units": "categorical",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "Observed label in SmartGrid_FL_Final_Dataset.csv",
+          "status": "VERIFIED"
+        },
+        "Fault Severity": {
+          "type": "categorical",
+          "allowed_labels": ["Medium"],
+          "units": "categorical",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "Observed label in SmartGrid_FL_Final_Dataset.csv",
+          "status": "VERIFIED"
+        },
+        "Voltage Magnitude (V)": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Frequency Variation (Hz)": {
+          "units": "Hz",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Power Factor": {
+          "units": "dimensionless",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Temperature Value (°C)": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Humidity Level (%)": {
+          "units": "%",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar Irradiance (W/m²)": {
+          "units": "W/m²",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        }
+      },
+      "solarsentinel_x": {
+        "LDR": {
+          "units": "ADC (0-4095)",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DHT22_Temperature": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DHT22_Humidity": {
+          "units": "%",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DS18B20_Temperature": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Voltage": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Current": {
+          "units": "A",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Power": {
+          "units": "W",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Voltage": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Current": {
+          "units": "A",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Power": {
+          "units": "W",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        }
+      }
+    },
+    "CRITICAL": {
+      "smart_grid": {
+        "Grid Status": {
+          "type": "categorical",
+          "allowed_labels": ["Grid Failure", "Overload", "Frequency Instability", "Voltage Fault"],
+          "units": "categorical",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "Observed labels in SmartGrid_FL_Final_Dataset.csv",
+          "status": "VERIFIED"
+        },
+        "Fault Severity": {
+          "type": "categorical",
+          "allowed_labels": ["High"],
+          "units": "categorical",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "Observed label in SmartGrid_FL_Final_Dataset.csv",
+          "status": "VERIFIED"
+        },
+        "Voltage Magnitude (V)": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Frequency Variation (Hz)": {
+          "units": "Hz",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Power Factor": {
+          "units": "dimensionless",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Temperature Value (°C)": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Humidity Level (%)": {
+          "units": "%",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar Irradiance (W/m²)": {
+          "units": "W/m²",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        }
+      },
+      "solarsentinel_x": {
+        "LDR": {
+          "units": "ADC (0-4095)",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DHT22_Temperature": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DHT22_Humidity": {
+          "units": "%",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "DS18B20_Temperature": {
+          "units": "°C",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Voltage": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Current": {
+          "units": "A",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Solar_Power": {
+          "units": "W",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Voltage": {
+          "units": "V",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Current": {
+          "units": "A",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        },
+        "Battery_Power": {
+          "units": "W",
+          "lower_bound": null,
+          "upper_bound": null,
+          "source_citation": "TODO_FROM_PAPER",
+          "status": "TODO_FROM_PAPER"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,926 @@
+{
+  "fit_scope": "training_split_only (80% chronological)",
+  "num_features": 51,
+  "train_rows": 3200,
+  "test_rows": 800,
+  "features": {
+    "Grid Stability Index": {
+      "z_score": {
+        "train_mean": 0.493725,
+        "train_std": 0.289939,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.002248,
+        "test_norm_std": 0.993232
+      },
+      "iqr_robust": {
+        "train_median": 0.489751,
+        "train_q25": 0.239577,
+        "train_q75": 0.749823,
+        "train_iqr": 0.510246,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.016254
+      }
+    },
+    "Reactive_to_Active_Ratio": {
+      "z_score": {
+        "train_mean": 0.602608,
+        "train_std": 0.252333,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.023752,
+        "test_norm_std": 1.009743
+      },
+      "iqr_robust": {
+        "train_median": 0.619513,
+        "train_q25": 0.403831,
+        "train_q75": 0.814926,
+        "train_iqr": 0.411095,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.041173
+      }
+    },
+    "Grid_Stability_Index_diff1": {
+      "z_score": {
+        "train_mean": 7.3e-05,
+        "train_std": 0.411412,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.000339,
+        "test_norm_std": 1.013
+      },
+      "iqr_robust": {
+        "train_median": -0.003589,
+        "train_q25": -0.298357,
+        "train_q75": 0.288425,
+        "train_iqr": 0.586782,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.017983
+      }
+    },
+    "Load Demand (kW)": {
+      "z_score": {
+        "train_mean": 277.412332,
+        "train_std": 129.72204,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.017489,
+        "test_norm_std": 0.988234
+      },
+      "iqr_robust": {
+        "train_median": 281.033523,
+        "train_q25": 165.599523,
+        "train_q75": 390.938397,
+        "train_iqr": 225.338874,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.011973
+      }
+    },
+    "Frequency Variation (Hz)": {
+      "z_score": {
+        "train_mean": 0.006568,
+        "train_std": 0.301128,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.00132,
+        "test_norm_std": 0.999329
+      },
+      "iqr_robust": {
+        "train_median": 0.008379,
+        "train_q25": -0.198119,
+        "train_q75": 0.212131,
+        "train_iqr": 0.41025,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.001052
+      }
+    },
+    "Grid_Stability_Index_roll3_mean": {
+      "z_score": {
+        "train_mean": 0.493661,
+        "train_std": 0.166894,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.005176,
+        "test_norm_std": 0.986099
+      },
+      "iqr_robust": {
+        "train_median": 0.495462,
+        "train_q25": 0.376826,
+        "train_q75": 0.613931,
+        "train_iqr": 0.237105,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.026527
+      }
+    },
+    "Power_Factor_diff1": {
+      "z_score": {
+        "train_mean": 3e-05,
+        "train_std": 0.122747,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.000397,
+        "test_norm_std": 1.020276
+      },
+      "iqr_robust": {
+        "train_median": -0.000808,
+        "train_q25": -0.086617,
+        "train_q75": 0.08874,
+        "train_iqr": 0.175358,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.016038
+      }
+    },
+    "Power_Factor_roll3_mean": {
+      "z_score": {
+        "train_mean": 0.850597,
+        "train_std": 0.050709,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.046072,
+        "test_norm_std": 1.007674
+      },
+      "iqr_robust": {
+        "train_median": 0.85163,
+        "train_q25": 0.815315,
+        "train_q75": 0.88726,
+        "train_iqr": 0.071945,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.063412
+      }
+    },
+    "Grid_Stability_Index_roll6_mean": {
+      "z_score": {
+        "train_mean": 0.493688,
+        "train_std": 0.117454,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.012699,
+        "test_norm_std": 1.027915
+      },
+      "iqr_robust": {
+        "train_median": 0.492941,
+        "train_q25": 0.414963,
+        "train_q75": 0.572974,
+        "train_iqr": 0.158011,
+        "train_norm_median": -0.0,
+        "test_norm_median": -0.021351
+      }
+    },
+    "Reactive Power (kVAR)": {
+      "z_score": {
+        "train_mean": 1.678015,
+        "train_std": 0.824077,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.061758,
+        "test_norm_std": 1.038982
+      },
+      "iqr_robust": {
+        "train_median": 1.622413,
+        "train_q25": 1.056142,
+        "train_q75": 2.208283,
+        "train_iqr": 1.152141,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.042841
+      }
+    },
+    "Voltage Deviation": {
+      "z_score": {
+        "train_mean": 0.206528,
+        "train_std": 9.859162,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.00984,
+        "test_norm_std": 1.043861
+      },
+      "iqr_robust": {
+        "train_median": 0.189987,
+        "train_q25": -6.414829,
+        "train_q75": 6.686765,
+        "train_iqr": 13.101594,
+        "train_norm_median": -0.0,
+        "test_norm_median": 0.011733
+      }
+    },
+    "Power_Factor_roll6_mean": {
+      "z_score": {
+        "train_mean": 0.850579,
+        "train_std": 0.035489,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.062734,
+        "test_norm_std": 1.049394
+      },
+      "iqr_robust": {
+        "train_median": 0.851679,
+        "train_q25": 0.826972,
+        "train_q75": 0.875211,
+        "train_iqr": 0.048239,
+        "train_norm_median": -0.0,
+        "test_norm_median": -0.105441
+      }
+    },
+    "Active Power (kW)": {
+      "z_score": {
+        "train_mean": 2.909138,
+        "train_std": 1.024063,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.050679,
+        "test_norm_std": 1.018489
+      },
+      "iqr_robust": {
+        "train_median": 2.870858,
+        "train_q25": 2.195965,
+        "train_q75": 3.587485,
+        "train_iqr": 1.39152,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.034092
+      }
+    },
+    "Frequency_Variation_roll3_std": {
+      "z_score": {
+        "train_mean": 0.268521,
+        "train_std": 0.140589,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.012251,
+        "test_norm_std": 1.00647
+      },
+      "iqr_robust": {
+        "train_median": 0.255524,
+        "train_q25": 0.161375,
+        "train_q75": 0.355533,
+        "train_iqr": 0.194157,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.030966
+      }
+    },
+    "Power_to_Load_Ratio": {
+      "z_score": {
+        "train_mean": 0.014841,
+        "train_std": 0.012806,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.012335,
+        "test_norm_std": 0.965388
+      },
+      "iqr_robust": {
+        "train_median": 0.010437,
+        "train_q25": 0.00688,
+        "train_q75": 0.017519,
+        "train_iqr": 0.01064,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.018629
+      }
+    },
+    "Current Imbalance (%)": {
+      "z_score": {
+        "train_mean": 5.038939,
+        "train_std": 2.883458,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.039273,
+        "test_norm_std": 0.992721
+      },
+      "iqr_robust": {
+        "train_median": 5.040922,
+        "train_q25": 2.551123,
+        "train_q75": 7.568706,
+        "train_iqr": 5.017583,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.020657
+      }
+    },
+    "Frequency_Variation_diff1": {
+      "z_score": {
+        "train_mean": 0.000197,
+        "train_std": 0.428295,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.000441,
+        "test_norm_std": 1.015073
+      },
+      "iqr_robust": {
+        "train_median": 0.001652,
+        "train_q25": -0.287962,
+        "train_q75": 0.285213,
+        "train_iqr": 0.573174,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.016643
+      }
+    },
+    "Renewable Contribution (%)": {
+      "z_score": {
+        "train_mean": 49.969532,
+        "train_std": 28.598333,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.011151,
+        "test_norm_std": 1.029334
+      },
+      "iqr_robust": {
+        "train_median": 48.706986,
+        "train_q25": 25.986329,
+        "train_q75": 74.64296,
+        "train_iqr": 48.656631,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.086878
+      }
+    },
+    "Line_Loss_Ratio": {
+      "z_score": {
+        "train_mean": 0.053235,
+        "train_std": 0.054336,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.008642,
+        "test_norm_std": 0.970921
+      },
+      "iqr_robust": {
+        "train_median": 0.037413,
+        "train_q25": 0.019855,
+        "train_q75": 0.063045,
+        "train_iqr": 0.043189,
+        "train_norm_median": -0.0,
+        "test_norm_median": -0.002826
+      }
+    },
+    "Power_Factor_roll3_std": {
+      "z_score": {
+        "train_mean": 0.079137,
+        "train_std": 0.035323,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.020606,
+        "test_norm_std": 1.016357
+      },
+      "iqr_robust": {
+        "train_median": 0.078759,
+        "train_q25": 0.051621,
+        "train_q75": 0.10565,
+        "train_iqr": 0.054029,
+        "train_norm_median": -0.0,
+        "test_norm_median": 0.042287
+      }
+    },
+    "Solar_Irradiance_roll6_mean": {
+      "z_score": {
+        "train_mean": 500.691066,
+        "train_std": 120.100994,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.034196,
+        "test_norm_std": 0.993528
+      },
+      "iqr_robust": {
+        "train_median": 495.97582,
+        "train_q25": 421.194146,
+        "train_q75": 580.457877,
+        "train_iqr": 159.263731,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.073162
+      }
+    },
+    "Humidity Level (%)": {
+      "z_score": {
+        "train_mean": 59.804228,
+        "train_std": 17.255489,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.037188,
+        "test_norm_std": 0.986374
+      },
+      "iqr_robust": {
+        "train_median": 59.889635,
+        "train_q25": 44.705665,
+        "train_q75": 74.238731,
+        "train_iqr": 29.533066,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.044988
+      }
+    },
+    "Grid_Stability_Index_roll3_std": {
+      "z_score": {
+        "train_mean": 0.265394,
+        "train_std": 0.118005,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.011477,
+        "test_norm_std": 1.002117
+      },
+      "iqr_robust": {
+        "train_median": 0.267938,
+        "train_q25": 0.171342,
+        "train_q75": 0.356993,
+        "train_iqr": 0.185651,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.033802
+      }
+    },
+    "Solar Irradiance (W/m\u00b2)": {
+      "z_score": {
+        "train_mean": 500.636675,
+        "train_std": 291.047291,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.013922,
+        "test_norm_std": 0.984229
+      },
+      "iqr_robust": {
+        "train_median": 494.861117,
+        "train_q25": 248.488568,
+        "train_q75": 760.760555,
+        "train_iqr": 512.271987,
+        "train_norm_median": -0.0,
+        "test_norm_median": 0.01921
+      }
+    },
+    "Frequency_Variation_roll3_mean": {
+      "z_score": {
+        "train_mean": 0.006383,
+        "train_std": 0.171651,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.003789,
+        "test_norm_std": 0.982955
+      },
+      "iqr_robust": {
+        "train_median": 0.005563,
+        "train_q25": -0.110391,
+        "train_q75": 0.121723,
+        "train_iqr": 0.232114,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.022585
+      }
+    },
+    "Line Loss (kW)": {
+      "z_score": {
+        "train_mean": 10.348131,
+        "train_std": 5.611888,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.016925,
+        "test_norm_std": 0.991844
+      },
+      "iqr_robust": {
+        "train_median": 10.542199,
+        "train_q25": 5.530024,
+        "train_q75": 15.095104,
+        "train_iqr": 9.56508,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.008307
+      }
+    },
+    "Frequency_Variation_roll6_mean": {
+      "z_score": {
+        "train_mean": 0.006177,
+        "train_std": 0.121051,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.007209,
+        "test_norm_std": 0.987038
+      },
+      "iqr_robust": {
+        "train_median": 0.005506,
+        "train_q25": -0.076021,
+        "train_q75": 0.088799,
+        "train_iqr": 0.164819,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.009727
+      }
+    },
+    "Solar_Irradiance_diff1": {
+      "z_score": {
+        "train_mean": 0.091918,
+        "train_std": 411.246873,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.000904,
+        "test_norm_std": 0.966874
+      },
+      "iqr_robust": {
+        "train_median": 3.437798,
+        "train_q25": -286.081157,
+        "train_q75": 284.194121,
+        "train_iqr": 570.275278,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.017049
+      }
+    },
+    "Temperature_Value_roll6_mean": {
+      "z_score": {
+        "train_mean": 32.242048,
+        "train_std": 2.879951,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.121174,
+        "test_norm_std": 1.0426
+      },
+      "iqr_robust": {
+        "train_median": 32.199519,
+        "train_q25": 30.279747,
+        "train_q75": 34.172624,
+        "train_iqr": 3.892877,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.126186
+      }
+    },
+    "Current Magnitude (A)": {
+      "z_score": {
+        "train_mean": 14.85639,
+        "train_std": 4.934987,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.065432,
+        "test_norm_std": 1.026344
+      },
+      "iqr_robust": {
+        "train_median": 14.817699,
+        "train_q25": 11.44205,
+        "train_q75": 18.297356,
+        "train_iqr": 6.855306,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.021291
+      }
+    },
+    "Temperature_Value_diff1": {
+      "z_score": {
+        "train_mean": -0.00285,
+        "train_std": 10.014732,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.000359,
+        "test_norm_std": 1.063868
+      },
+      "iqr_robust": {
+        "train_median": -0.017678,
+        "train_q25": -7.015861,
+        "train_q75": 7.476861,
+        "train_iqr": 14.492722,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.011583
+      }
+    },
+    "Active_Power_roll6_mean": {
+      "z_score": {
+        "train_mean": 2.908699,
+        "train_std": 0.401404,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.120534,
+        "test_norm_std": 1.041708
+      },
+      "iqr_robust": {
+        "train_median": 2.90192,
+        "train_q25": 2.630606,
+        "train_q75": 3.17515,
+        "train_iqr": 0.544544,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.08856
+      }
+    },
+    "Solar_Irradiance_roll3_mean": {
+      "z_score": {
+        "train_mean": 500.629224,
+        "train_std": 168.574549,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.02351,
+        "test_norm_std": 1.000192
+      },
+      "iqr_robust": {
+        "train_median": 498.623039,
+        "train_q25": 383.572785,
+        "train_q75": 618.338466,
+        "train_iqr": 234.76568,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.007115
+      }
+    },
+    "Voltage_Magnitude_roll3_mean": {
+      "z_score": {
+        "train_mean": 230.207226,
+        "train_std": 5.634291,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.018719,
+        "test_norm_std": 1.021297
+      },
+      "iqr_robust": {
+        "train_median": 230.184479,
+        "train_q25": 226.318293,
+        "train_q75": 234.081716,
+        "train_iqr": 7.763424,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.010013
+      }
+    },
+    "Voltage_Magnitude_diff1": {
+      "z_score": {
+        "train_mean": -0.000186,
+        "train_std": 14.020649,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -5.5e-05,
+        "test_norm_std": 1.048007
+      },
+      "iqr_robust": {
+        "train_median": 0.252248,
+        "train_q25": -9.535106,
+        "train_q75": 9.443207,
+        "train_iqr": 18.978313,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.046224
+      }
+    },
+    "Voltage_Magnitude_roll3_std": {
+      "z_score": {
+        "train_mean": 8.787558,
+        "train_std": 4.579124,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.101601,
+        "test_norm_std": 1.054945
+      },
+      "iqr_robust": {
+        "train_median": 8.30216,
+        "train_q25": 5.248791,
+        "train_q75": 11.876034,
+        "train_iqr": 6.627243,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.069424
+      }
+    },
+    "Temperature_Value_roll3_mean": {
+      "z_score": {
+        "train_mean": 32.240905,
+        "train_std": 4.130294,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.084805,
+        "test_norm_std": 1.000476
+      },
+      "iqr_robust": {
+        "train_median": 32.218923,
+        "train_q25": 29.304224,
+        "train_q75": 35.126848,
+        "train_iqr": 5.822624,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.068685
+      }
+    },
+    "Current_Magnitude_diff1": {
+      "z_score": {
+        "train_mean": -0.000962,
+        "train_std": 7.08085,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.003275,
+        "test_norm_std": 1.024303
+      },
+      "iqr_robust": {
+        "train_median": 0.110504,
+        "train_q25": -4.930598,
+        "train_q75": 4.87531,
+        "train_iqr": 9.805908,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.006991
+      }
+    },
+    "Solar_Irradiance_roll3_std": {
+      "z_score": {
+        "train_mean": 263.971352,
+        "train_std": 121.306974,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.061578,
+        "test_norm_std": 0.999805
+      },
+      "iqr_robust": {
+        "train_median": 264.70536,
+        "train_q25": 171.938842,
+        "train_q75": 356.220618,
+        "train_iqr": 184.281776,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.049876
+      }
+    },
+    "Active_Power_diff1": {
+      "z_score": {
+        "train_mean": -0.000107,
+        "train_std": 1.466674,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.003247,
+        "test_norm_std": 1.017519
+      },
+      "iqr_robust": {
+        "train_median": 0.000252,
+        "train_q25": -1.001886,
+        "train_q75": 1.03828,
+        "train_iqr": 2.040166,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.024454
+      }
+    },
+    "Temperature_Value_roll3_std": {
+      "z_score": {
+        "train_mean": 6.48105,
+        "train_std": 2.898805,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.097109,
+        "test_norm_std": 1.016552
+      },
+      "iqr_robust": {
+        "train_median": 6.540359,
+        "train_q25": 4.237016,
+        "train_q75": 8.685568,
+        "train_iqr": 4.448551,
+        "train_norm_median": -0.0,
+        "test_norm_median": 0.07489
+      }
+    },
+    "Wind Speed (m/s)": {
+      "z_score": {
+        "train_mean": 7.468621,
+        "train_std": 4.363779,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.012825,
+        "test_norm_std": 0.979339
+      },
+      "iqr_robust": {
+        "train_median": 7.482417,
+        "train_q25": 3.703563,
+        "train_q75": 11.263928,
+        "train_iqr": 7.560365,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.000927
+      }
+    },
+    "Voltage_Magnitude_roll6_mean": {
+      "z_score": {
+        "train_mean": 230.212433,
+        "train_std": 3.979919,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": -0.03041,
+        "test_norm_std": 1.004536
+      },
+      "iqr_robust": {
+        "train_median": 230.179366,
+        "train_q25": 227.584528,
+        "train_q75": 232.889724,
+        "train_iqr": 5.305196,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.014625
+      }
+    },
+    "Current_Magnitude_roll3_std": {
+      "z_score": {
+        "train_mean": 4.454453,
+        "train_std": 2.220646,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.052318,
+        "test_norm_std": 1.065834
+      },
+      "iqr_robust": {
+        "train_median": 4.211972,
+        "train_q25": 2.794249,
+        "train_q75": 5.870944,
+        "train_iqr": 3.076695,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.03333
+      }
+    },
+    "Energy Consumption (kWh)": {
+      "z_score": {
+        "train_mean": 503.747754,
+        "train_std": 282.276921,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.001449,
+        "test_norm_std": 1.025089
+      },
+      "iqr_robust": {
+        "train_median": 501.145686,
+        "train_q25": 263.350875,
+        "train_q75": 741.224882,
+        "train_iqr": 477.874007,
+        "train_norm_median": -0.0,
+        "test_norm_median": 0.024953
+      }
+    },
+    "Current_Magnitude_roll6_mean": {
+      "z_score": {
+        "train_mean": 14.854273,
+        "train_std": 1.956174,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.157224,
+        "test_norm_std": 1.016589
+      },
+      "iqr_robust": {
+        "train_median": 14.844799,
+        "train_q25": 13.515158,
+        "train_q75": 16.173309,
+        "train_iqr": 2.658151,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.143133
+      }
+    },
+    "Current_Magnitude_roll3_mean": {
+      "z_score": {
+        "train_mean": 14.855874,
+        "train_std": 2.797148,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.110419,
+        "test_norm_std": 1.007382
+      },
+      "iqr_robust": {
+        "train_median": 14.829257,
+        "train_q25": 12.921948,
+        "train_q75": 16.74981,
+        "train_iqr": 3.827862,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.041169
+      }
+    },
+    "Active_Power_roll3_mean": {
+      "z_score": {
+        "train_mean": 2.90899,
+        "train_std": 0.580294,
+        "train_norm_mean": 0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.083783,
+        "test_norm_std": 1.012583
+      },
+      "iqr_robust": {
+        "train_median": 2.895539,
+        "train_q25": 2.517726,
+        "train_q75": 3.278848,
+        "train_iqr": 0.761122,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.041839
+      }
+    },
+    "Active_Power_roll3_std": {
+      "z_score": {
+        "train_mean": 0.921207,
+        "train_std": 0.467798,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.024338,
+        "test_norm_std": 1.043035
+      },
+      "iqr_robust": {
+        "train_median": 0.870969,
+        "train_q25": 0.563114,
+        "train_q75": 1.219535,
+        "train_iqr": 0.65642,
+        "train_norm_median": 0.0,
+        "test_norm_median": -0.004616
+      }
+    },
+    "Temp_Humidity_Index": {
+      "z_score": {
+        "train_mean": 19.279748,
+        "train_std": 7.099904,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.060466,
+        "test_norm_std": 1.02697
+      },
+      "iqr_robust": {
+        "train_median": 18.328741,
+        "train_q25": 13.680892,
+        "train_q75": 24.128157,
+        "train_iqr": 10.447265,
+        "train_norm_median": -0.0,
+        "test_norm_median": 0.046402
+      }
+    },
+    "Temperature Value (\u00b0C)": {
+      "z_score": {
+        "train_mean": 32.239187,
+        "train_std": 7.117801,
+        "train_norm_mean": -0.0,
+        "train_norm_std": 1.000156,
+        "test_norm_mean": 0.047726,
+        "test_norm_std": 1.027555
+      },
+      "iqr_robust": {
+        "train_median": 32.160757,
+        "train_q25": 26.085658,
+        "train_q75": 38.292154,
+        "train_iqr": 12.206496,
+        "train_norm_median": 0.0,
+        "test_norm_median": 0.044024
+      }
+    }
+  }
+}

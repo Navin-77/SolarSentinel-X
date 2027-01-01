@@ -1,0 +1,11 @@
+feature,stage,reason,detail
+Timestamp,0_schema_exclusion,metadata_or_target_leakage_guard,"ID, timestamp, or target column excluded from predictors"
+Location Index,0_schema_exclusion,metadata_or_target_leakage_guard,"ID, timestamp, or target column excluded from predictors"
+Client ID,0_schema_exclusion,metadata_or_target_leakage_guard,"ID, timestamp, or target column excluded from predictors"
+Grid Status,0_schema_exclusion,metadata_or_target_leakage_guard,"ID, timestamp, or target column excluded from predictors"
+Fault Severity,0_schema_exclusion,metadata_or_target_leakage_guard,"ID, timestamp, or target column excluded from predictors"
+Voltage Magnitude (V),2_collinearity_pruning,high_pearson_correlation,"|corr(Voltage Magnitude (V), Voltage Deviation)|=1.0000 > 0.95; kept Voltage Deviation (MI=0.0162 >= 0.0159)"
+Power Factor,2_collinearity_pruning,high_pearson_correlation,"|corr(Power Factor, Reactive_to_Active_Ratio)|=0.9954 > 0.95; kept Reactive_to_Active_Ratio (MI=0.2903 >= 0.2901)"
+Apparent_Power_kVA,2_collinearity_pruning,high_pearson_correlation,"|corr(Apparent_Power_kVA, Current Magnitude (A))|=0.9909 > 0.95; kept Current Magnitude (A) (MI=0.0033 >= 0.0008)"
+Voltage_Deviation_Pct,2_collinearity_pruning,high_pearson_correlation,"|corr(Voltage_Deviation_Pct, Voltage Deviation)|=0.9982 > 0.95; kept Voltage Deviation (MI=0.0162 >= 0.0158)"
+VI_Product_kW,2_collinearity_pruning,high_pearson_correlation,"|corr(VI_Product_kW, Current Magnitude (A))|=0.9909 > 0.95; kept Current Magnitude (A) (MI=0.0033 >= 0.0008)"
