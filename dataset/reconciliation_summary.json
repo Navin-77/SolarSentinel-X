@@ -1,0 +1,27 @@
+{
+  "source_dataset": "dataset\\real_training\\real_sensor_dataset.csv",
+  "snapshot_dataset": "dataset\\real_training\\real_sensor_dataset_snapshot.csv",
+  "reconciled_dataset": "dataset\\real_training\\real_sensor_dataset_reconciled.csv",
+  "total_rows": 300,
+  "agreed_count": 153,
+  "mismatch_count": 147,
+  "label_source_counts": {
+    "AGREED": 153,
+    "ACTUAL_PRESERVED_MISMATCH": 147
+  },
+  "actual_label_counts": {
+    "Critical": 100,
+    "Warning": 100,
+    "Healthy": 100
+  },
+  "criteria_label_counts": {
+    "Critical": 197,
+    "Warning": 53,
+    "Healthy": 50
+  },
+  "final_label_counts": {
+    "Critical": 100,
+    "Warning": 100,
+    "Healthy": 100
+  }
+}

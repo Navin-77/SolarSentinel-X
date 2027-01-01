@@ -1,4 +1,4 @@
 System_Health,Anomaly,Normal
 Critical,100,0
 Healthy,5,95
-Warning,90,10
+Warning,99,1

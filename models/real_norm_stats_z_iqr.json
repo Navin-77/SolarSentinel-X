@@ -1,0 +1,65 @@
+{
+  "fit_scope": "train_split_80pct_stratified (240/300)",
+  "features": {
+    "LDR": {
+      "z_mean": 997.62375,
+      "z_std": 344.384952,
+      "iqr_median": 891.5,
+      "iqr_scale": 285.0
+    },
+    "DHT22_Temperature": {
+      "z_mean": 33.285,
+      "z_std": 3.629845,
+      "iqr_median": 33.1,
+      "iqr_scale": 1.4
+    },
+    "DHT22_Humidity": {
+      "z_mean": 58.518333,
+      "z_std": 6.562253,
+      "iqr_median": 58.1,
+      "iqr_scale": 5.925
+    },
+    "DS18B20_Temperature": {
+      "z_mean": 31.393633,
+      "z_std": 2.854618,
+      "iqr_median": 31.24815,
+      "iqr_scale": 1.101
+    },
+    "Solar_Voltage": {
+      "z_mean": 1.825883,
+      "z_std": 3.212788,
+      "iqr_median": 0.456,
+      "iqr_scale": 1.049
+    },
+    "Solar_Current": {
+      "z_mean": 2.852083,
+      "z_std": 3.754974,
+      "iqr_median": 1.0,
+      "iqr_scale": 4.225
+    },
+    "Solar_Power": {
+      "z_mean": 16.8,
+      "z_std": 33.832824,
+      "iqr_median": 2.0,
+      "iqr_scale": 4.0
+    },
+    "Battery_Voltage": {
+      "z_mean": 2.6329,
+      "z_std": 3.426373,
+      "iqr_median": 0.43,
+      "iqr_scale": 7.429
+    },
+    "Battery_Current": {
+      "z_mean": -0.363375,
+      "z_std": 0.248882,
+      "iqr_median": -0.3,
+      "iqr_scale": 0.3
+    },
+    "Battery_Power": {
+      "z_mean": 0.733333,
+      "z_std": 1.547758,
+      "iqr_median": 0.0,
+      "iqr_scale": 1.0
+    }
+  }
+}

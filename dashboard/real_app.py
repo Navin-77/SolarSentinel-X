@@ -906,7 +906,33 @@ def render_history_view():
         if st.button("🔄 Refresh", use_container_width=True, key="history_refresh_btn"):
             st.rerun()
 
-    filtered = df_hist.copy()
+    feature_cols = [
+        "LDR",
+        "DHT22_Temperature",
+        "DHT22_Humidity",
+        "DS18B20_Temperature",
+        "Solar_Voltage",
+        "Solar_Current",
+        "Solar_Power",
+        "Battery_Voltage",
+        "Battery_Current",
+        "Battery_Power",
+    ]
+    present_features = [c for c in feature_cols if c in df_hist.columns]
+    complete_mask = df_hist[present_features].notna().all(axis=1) if present_features else pd.Series(True, index=df_hist.index)
+    if "error_msg" in df_hist.columns:
+        no_error_mask = df_hist["error_msg"].fillna("").astype(str).str.strip() == ""
+        valid_row_mask = complete_mask & no_error_mask
+    else:
+        valid_row_mask = complete_mask
+
+    show_invalid_debug = st.checkbox(
+        "Show missing / incomplete / failed-validation rows (Debug)",
+        value=False,
+        key="history_show_invalid_debug",
+    )
+
+    filtered = df_hist.copy() if show_invalid_debug else df_hist.loc[valid_row_mask].copy()
     if selected_status != "All" and "decision_status" in filtered.columns:
         filtered = filtered[filtered["decision_status"].astype(str) == selected_status]
     if search_query:
@@ -919,7 +945,11 @@ def render_history_view():
     if row_limit != "All":
         filtered = filtered.head(int(row_limit))
 
-    st.caption(f"Showing {len(filtered)} of {len(df_hist)} records from `logs/timeseries_1min_log.csv` (newest first).")
+    hidden_invalid_cnt = int((~valid_row_mask).sum())
+    st.caption(
+        f"Showing {len(filtered)} of {len(df_hist)} records from `logs/timeseries_1min_log.csv` "
+        f"(newest first; hidden invalid/incomplete rows: {0 if show_invalid_debug else hidden_invalid_cnt})."
+    )
     st.dataframe(filtered, use_container_width=True, hide_index=True)
 
     st.download_button(

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "source_dataset": "dataset/real_training/real_sensor_dataset.csv",
+  "features": [
+    "LDR",
+    "DHT22_Temperature",
+    "DHT22_Humidity",
+    "DS18B20_Temperature",
+    "Solar_Voltage",
+    "Solar_Current",
+    "Solar_Power",
+    "Battery_Voltage",
+    "Battery_Current",
+    "Battery_Power"
+  ],
+  "physical_bounds": {
+    "LDR": [0.0, 4095.0],
+    "DHT22_Temperature": [-40.0, 80.0],
+    "DHT22_Humidity": [0.0, 100.0],
+    "DS18B20_Temperature": [-20.0, 100.0],
+    "Solar_Voltage": [0.0, 30.0],
+    "Solar_Current": [-5.0, 20.0],
+    "Solar_Power": [0.0, 200.0],
+    "Battery_Voltage": [0.0, 15.0],
+    "Battery_Current": [-10.0, 10.0],
+    "Battery_Power": [-200.0, 200.0]
+  },
+  "tiers": {
+    "CRITICAL": {
+      "label": "Critical",
+      "rules": [
+        "Any missing/NaN/Inf or out-of-physical-bounds reading across the 10 features",
+        "Daytime zero-generation fault: LDR <= 900.0 and Solar_Voltage <= 0.1 and Solar_Power <= 0.5",
+        "Thermal fault: DHT22_Temperature > 45.0 or DS18B20_Temperature > 50.0",
+        "Severe battery under-voltage when connected: 0.0 < Battery_Voltage < 3.0"
+      ]
+    },
+    "WARNING": {
+      "label": "Warning",
+      "rules": [
+        "Degraded daytime generation: LDR <= 1100.0 and 0.1 < Solar_Voltage <= 2.0 and Solar_Power <= 10.0",
+        "Elevated thermal/humidity stress: DHT22_Temperature >= 38.0 or DS18B20_Temperature >= 40.0 or DHT22_Humidity >= 80.0",
+        "Elevated battery discharge current: Battery_Current <= -0.8"
+      ]
+    },
+    "HEALTHY": {
+      "label": "Healthy",
+      "rules": [
+        "Active daytime solar generation: Solar_Voltage > 2.0 and Solar_Power > 10.0 within physical bounds",
+        "Valid night/low-light standby: LDR > 1100.0 and Solar_Power == 0.0 within physical bounds",
+        "Default fallback when no CRITICAL or WARNING condition triggers"
+      ]
+    }
+  }
+}
