@@ -75,6 +75,70 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown(
+    """
+    <style>
+    /* SolarSentinel-X Telemetry Theme */
+    [data-testid="stAppViewContainer"] {
+        background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.08), transparent 45%),
+                    radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.07), transparent 45%);
+    }
+    [data-testid="stSidebar"] {
+        border-right: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    [data-testid="stMetric"] {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 12px;
+        padding: 12px 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    div.stButton > button, div.stDownloadButton > button {
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        font-weight: 500;
+        transition: all 0.18s ease;
+    }
+    div.stButton > button:hover, div.stDownloadButton > button:hover {
+        border-color: rgba(245, 158, 11, 0.65);
+        transform: translateY(-1px);
+    }
+    .ss-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+    }
+    .ss-pill {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin-right: 6px;
+    }
+    .ss-pill-normal {
+        background: rgba(34, 197, 94, 0.16);
+        color: #22c55e;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    .ss-pill-warning {
+        background: rgba(245, 158, 11, 0.16);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .ss-pill-critical {
+        background: rgba(239, 68, 68, 0.16);
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 # ==========================================================
 # SESSION STATE
@@ -144,6 +208,9 @@ if "last_valid_sensor_data" not in st.session_state:
 
 if "last_error" not in st.session_state:
     st.session_state.last_error = None
+
+if "active_view" not in st.session_state:
+    st.session_state.active_view = "Live Monitoring"
 
 
 # ==========================================================
@@ -724,6 +791,16 @@ else:
             st.rerun()
 
 
+if st.session_state.active_view == "History":
+    if st.sidebar.button("📡 Live Monitoring", use_container_width=True):
+        st.session_state.active_view = "Live Monitoring"
+        st.rerun()
+else:
+    if st.sidebar.button("📜 History", use_container_width=True):
+        st.session_state.active_view = "History"
+        st.rerun()
+
+
 if st.sidebar.button(
     "🔄 Reset Session"
 ):
@@ -779,6 +856,83 @@ st.sidebar.write(
 st.sidebar.write(
     "**SHAP:** Real-time explanation"
 )
+
+
+# ==========================================================
+# HISTORY VIEW
+# ==========================================================
+
+def render_history_view():
+    st.markdown("---")
+    st.header("📜 Time-Series Telemetry History")
+
+    log_path = PROJECT_ROOT / "logs" / "timeseries_1min_log.csv"
+    if not log_path.exists():
+        st.info("No logged records found yet at `logs/timeseries_1min_log.csv`.")
+        return
+
+    df_hist = pd.read_csv(log_path)
+    if df_hist.empty:
+        st.info("`logs/timeseries_1min_log.csv` is currently empty.")
+        return
+
+    status_series = df_hist["decision_status"].astype(str) if "decision_status" in df_hist.columns else pd.Series(dtype=str)
+    normal_cnt = int((status_series == "NORMAL").sum())
+    warning_cnt = int((status_series == "WARNING").sum())
+    critical_cnt = int((status_series == "CRITICAL").sum())
+
+    st.markdown(
+        f"""
+        <div class="ss-card">
+            <strong>Logged 1-Minute Records:</strong> {len(df_hist)} &nbsp;&nbsp;
+            <span class="ss-pill ss-pill-normal">NORMAL: {normal_cnt}</span>
+            <span class="ss-pill ss-pill-warning">WARNING: {warning_cnt}</span>
+            <span class="ss-pill ss-pill-critical">CRITICAL: {critical_cnt}</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    ctrl_col1, ctrl_col2, ctrl_col3, ctrl_col4 = st.columns([2, 2, 1.5, 1.2])
+    with ctrl_col1:
+        status_options = ["All"] + sorted(status_series.dropna().unique().tolist())
+        selected_status = st.selectbox("Status Filter", status_options, key="history_status_filter")
+    with ctrl_col2:
+        search_query = st.text_input("Search (timestamp / status / error)", value="", key="history_search_query").strip()
+    with ctrl_col3:
+        row_limit = st.selectbox("Row Limit", [50, 100, 250, 500, "All"], index=1, key="history_row_limit")
+    with ctrl_col4:
+        st.write("")
+        if st.button("🔄 Refresh", use_container_width=True, key="history_refresh_btn"):
+            st.rerun()
+
+    filtered = df_hist.copy()
+    if selected_status != "All" and "decision_status" in filtered.columns:
+        filtered = filtered[filtered["decision_status"].astype(str) == selected_status]
+    if search_query:
+        mask = filtered.astype(str).apply(lambda col: col.str.contains(search_query, case=False, na=False)).any(axis=1)
+        filtered = filtered[mask]
+
+    if "timestamp" in filtered.columns:
+        filtered = filtered.iloc[::-1]
+
+    if row_limit != "All":
+        filtered = filtered.head(int(row_limit))
+
+    st.caption(f"Showing {len(filtered)} of {len(df_hist)} records from `logs/timeseries_1min_log.csv` (newest first).")
+    st.dataframe(filtered, use_container_width=True, hide_index=True)
+
+    st.download_button(
+        label="⬇️ Download Filtered CSV",
+        data=filtered.to_csv(index=False).encode("utf-8"),
+        file_name="timeseries_1min_log_filtered.csv",
+        mime="text/csv",
+    )
+
+
+if st.session_state.active_view == "History":
+    render_history_view()
+    st.stop()
 
 
 # ==========================================================
