@@ -31,7 +31,7 @@ DATASET_PATH = (
     BASE_DIR
     / "dataset"
     / "real_training"
-    / "real_sensor_dataset.csv"
+    / "real_sensor_dataset_reconciled.csv"
 )
 
 MODEL_FOLDER = (
@@ -64,7 +64,7 @@ FEATURE_COLUMNS = [
     "Battery_Power",
 ]
 
-TARGET_COLUMN = "System_Health"
+TARGET_COLUMN = "label"
 
 
 # =====================================================

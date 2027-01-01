@@ -78,6 +78,11 @@ def build_origin_isolated_sequences(
 
 
 def main() -> None:
+    if not DATASET_697.exists():
+        raise FileNotFoundError(
+            f"Extended dataset not found: {DATASET_697}. "
+            "Run `python dataset/extend_real_dataset_697.py` to regenerate it if needed."
+        )
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(DATASET_697)
 

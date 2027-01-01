@@ -76,10 +76,6 @@ def main() -> None:
     rules = json.loads(RULES_JSON.read_text(encoding="utf-8"))
     df = pd.read_csv(RAW_DATASET)
 
-    # Save unmodified snapshot reference
-    if not SNAPSHOT_DATASET.exists():
-        df.to_csv(SNAPSHOT_DATASET, index=False)
-
     actual_series = df["System_Health"].astype(str)
     criteria_series = df.apply(
         lambda r: evaluate_criteria_row(r, rules), axis=1

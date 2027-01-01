@@ -28,7 +28,7 @@ DATA_PATH = os.path.join(
     BASE_DIR,
     "dataset",
     "real_training",
-    "real_sensor_dataset.csv"
+    "real_sensor_dataset_reconciled.csv"
 )
 
 OUTPUT_DIR = os.path.join(
@@ -115,7 +115,8 @@ if missing_features:
 # SELECT HEALTHY DATA (DAYLIGHT + NIGHT/STANDBY)
 # ============================================================
 
-df_healthy = df[df["System_Health"] == "Healthy"].copy()
+label_col = "label" if "label" in df.columns else "System_Health"
+df_healthy = df[df[label_col] == "Healthy"].copy()
 
 print("\nHealthy samples available for Autoencoder training:")
 print(f"Total Healthy rows: {len(df_healthy)}")

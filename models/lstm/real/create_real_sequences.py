@@ -23,7 +23,7 @@ DATA_PATH = os.path.join(
     BASE_DIR,
     "dataset",
     "real_training",
-    "real_sensor_dataset.csv"
+    "real_sensor_dataset_reconciled.csv"
 )
 
 OUTPUT_DIR = os.path.join(
@@ -52,7 +52,7 @@ FEATURES = [
     "Battery_Power"
 ]
 
-TARGET = "System_Health"
+TARGET = "label"
 
 
 # ============================================================

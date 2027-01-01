@@ -12,7 +12,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
-DATASET = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset.csv"
+DATASET = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset_reconciled.csv"
 
 SCRIPTS = [
     (
@@ -215,6 +215,54 @@ def main():
             sys.exit(1)
 
         completed.append(name)
+
+    # --------------------------------------------------------
+    # Refresh Z-score & IQR scaling metadata (train split)
+    # --------------------------------------------------------
+
+    import json
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import RobustScaler, StandardScaler
+
+    df_rec = pd.read_csv(DATASET)
+    label_col = "label" if "label" in df_rec.columns else "System_Health"
+    feats = [
+        "LDR",
+        "DHT22_Temperature",
+        "DHT22_Humidity",
+        "DS18B20_Temperature",
+        "Solar_Voltage",
+        "Solar_Current",
+        "Solar_Power",
+        "Battery_Voltage",
+        "Battery_Current",
+        "Battery_Power",
+    ]
+    X_tr, _, _, _ = train_test_split(
+        df_rec[feats],
+        df_rec[label_col],
+        test_size=0.20,
+        random_state=42,
+        stratify=df_rec[label_col],
+    )
+    zs = StandardScaler().fit(X_tr)
+    rs = RobustScaler().fit(X_tr)
+    norm_payload = {
+        "dataset": str(DATASET.relative_to(PROJECT_ROOT)),
+        "fit_scope": f"train_split_80pct_stratified ({len(X_tr)}/{len(df_rec)})",
+        "features": {
+            f: {
+                "z_mean": round(float(zs.mean_[i]), 6),
+                "z_std": round(float(zs.scale_[i]), 6),
+                "iqr_median": round(float(rs.center_[i]), 6),
+                "iqr_scale": round(float(rs.scale_[i]), 6),
+            }
+            for i, f in enumerate(feats)
+        },
+    }
+    norm_path = PROJECT_ROOT / "models" / "real_norm_stats_z_iqr.json"
+    norm_path.write_text(json.dumps(norm_payload, indent=2), encoding="utf-8")
+    print(f"\nUpdated scaling metadata: {norm_path}")
 
     # --------------------------------------------------------
     # Final summary

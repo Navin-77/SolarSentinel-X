@@ -18,7 +18,7 @@ DATASET_PATH = os.path.join(
     BASE_DIR,
     "dataset",
     "real_training",
-    "real_sensor_dataset.csv"
+    "real_sensor_dataset_reconciled.csv"
 )
 
 MODEL_PATH = os.path.join(
@@ -193,14 +193,15 @@ print("Max  :", round(float(np.max(reconstruction_errors)), 6))
 # ANOMALY DISTRIBUTION BY SYSTEM HEALTH
 # ============================================================
 
-if "System_Health" in results.columns:
+eval_label_col = "label" if "label" in results.columns else ("System_Health" if "System_Health" in results.columns else None)
+if eval_label_col is not None:
 
     print("\n" + "=" * 60)
     print("ANOMALY DISTRIBUTION BY EXPERIMENTAL CONDITION")
     print("=" * 60)
 
     distribution = pd.crosstab(
-        results["System_Health"],
+        results[eval_label_col],
         results["Anomaly_Status"]
     )
 

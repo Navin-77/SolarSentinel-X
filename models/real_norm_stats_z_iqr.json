@@ -1,4 +1,5 @@
 {
+  "dataset": "dataset\\real_training\\real_sensor_dataset_reconciled.csv",
   "fit_scope": "train_split_80pct_stratified (240/300)",
   "features": {
     "LDR": {
