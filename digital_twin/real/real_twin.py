@@ -19,7 +19,14 @@ from datetime import datetime
 import joblib
 import numpy as np
 import pandas as pd
-from tensorflow.keras.models import load_model
+try:
+    from tensorflow.keras.models import load_model
+    TF_AVAILABLE = True
+    _TF_IMPORT_ERROR = None
+except (ImportError, OSError) as exc:
+    load_model = None
+    TF_AVAILABLE = False
+    _TF_IMPORT_ERROR = exc
 
 import sys
 
@@ -139,6 +146,13 @@ class RealDigitalTwin:
         )
 
         print("Real Random Forest loaded.")
+
+        if not TF_AVAILABLE or load_model is None:
+            raise RuntimeError(
+                "TensorFlow/Keras is unavailable for loading Real Digital Twin Keras models "
+                "(e.g., TensorFlow DLLs blocked by Windows Application Control or missing): "
+                f"{_TF_IMPORT_ERROR}"
+            )
 
         print("\nLoading Real Autoencoder...")
         self.autoencoder = load_model(self.ae_model_path)

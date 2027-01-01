@@ -17,9 +17,11 @@ Decision Engine
 Streamlit Dashboard
 """
 
+import os
 import sys
 import time
 import math
+import threading
 from pathlib import Path
 from collections import deque
 
@@ -56,7 +58,7 @@ from predictive_maintenance.diagnostic_recommendation_engine import DiagnosticRe
 # CONFIGURATION
 # ==========================================================
 
-PORT = "COM15"
+PORT = os.environ.get("SOLARSENTINEL_PORT") or os.environ.get("SERIAL_PORT") or "COM10"
 BAUD_RATE = 115200
 SERIAL_TIMEOUT = 2
 
@@ -139,6 +141,9 @@ if "sensor_failure" not in st.session_state:
 
 if "last_valid_sensor_data" not in st.session_state:
     st.session_state.last_valid_sensor_data = None
+
+if "last_error" not in st.session_state:
+    st.session_state.last_error = None
 
 
 # ==========================================================
@@ -334,22 +339,30 @@ def read_sensor_sample():
             
             
             parsed = parse_sensor_line(line)
+            if parsed is None:
+                st.session_state.last_error = {
+                    "stage": "parse",
+                    "sensor": None,
+                    "reason": "Malformed DATA line",
+                    "error": "parse_sensor_line returned None",
+                    "line": line,
+                }
+                print(f"[SERIAL PARSE ERROR] Failed to parse DATA line: {line}")
+                continue
 
             # Convert INA219 readings to the model's expected units
             # Voltage: V -> V (no conversion)
             # Current: mA -> A
             # Power:   mW -> W
 
-            parsed["ina1_current"] = float(parsed["ina1_current"])
-            parsed["ina1_power"] = float(parsed["ina1_power"])
+            parsed["ina1_current"] = float(parsed["ina1_current"]) / 1000.0
+            parsed["ina1_power"] = float(parsed["ina1_power"]) / 1000.0
 
             parsed["ina2_current"] = float(parsed["ina2_current"]) / 1000.0
             parsed["ina2_power"] = float(parsed["ina2_power"]) / 1000.0
 
             # Keep sensor validation enabled
             valid, failed_sensor = validate_sensor_data(parsed)
-
-
 
             if not valid:
 
@@ -358,17 +371,34 @@ def read_sensor_sample():
                     "reason": "Required Sensor Failure",
                     "status": "INVALID / MISSING"
                 }
+                st.session_state.last_error = {
+                    "stage": "validate",
+                    "sensor": failed_sensor,
+                    "reason": "Required Sensor Failure",
+                    "error": f"Validation failed for {failed_sensor}",
+                    "line": line,
+                }
+                print(f"[SENSOR VALIDATION ERROR] {failed_sensor}: INVALID / MISSING | line={line}")
 
                 return None
 
             st.session_state.sensor_failure = None
+            st.session_state.last_error = None
 
             return convert_sensor_data(
                 parsed
             )
 
-        except Exception:
+        except Exception as exc:
 
+            st.session_state.last_error = {
+                "stage": "exception",
+                "sensor": None,
+                "reason": type(exc).__name__,
+                "error": str(exc),
+                "line": line,
+            }
+            print(f"[SERIAL READ ERROR] {type(exc).__name__}: {exc} | line={line}")
             continue
 
     return None
@@ -612,12 +642,48 @@ CURRENT_SENSOR_DATA = {}
 CURRENT_DECISION_STATUS = "UNKNOWN"
 
 
+@st.cache_resource
+def _get_ts_shared_state():
+    """Return a single lock-guarded state dict shared across Streamlit reruns and monitor threads."""
+    return {
+        "lock": threading.Lock(),
+        "sensor_data": {},
+        "last_valid_sensor_data": {},
+        "decision_status": "UNKNOWN",
+        "updated_at": None,
+    }
+
+
+TS_SHARED_STATE = _get_ts_shared_state()
+
+
+def _update_ts_shared_state(sensor_data=None, decision_status=None, reset=False):
+    with TS_SHARED_STATE["lock"]:
+        if reset:
+            TS_SHARED_STATE["sensor_data"] = {}
+            TS_SHARED_STATE["last_valid_sensor_data"] = {}
+            TS_SHARED_STATE["decision_status"] = "UNKNOWN"
+            TS_SHARED_STATE["updated_at"] = None
+            return
+        if isinstance(sensor_data, dict):
+            snapshot = dict(sensor_data)
+            TS_SHARED_STATE["sensor_data"] = snapshot
+            TS_SHARED_STATE["last_valid_sensor_data"] = snapshot
+            TS_SHARED_STATE["updated_at"] = time.time()
+        if decision_status is not None:
+            TS_SHARED_STATE["decision_status"] = str(decision_status or "UNKNOWN")
+            TS_SHARED_STATE["updated_at"] = time.time()
+
+
 def _get_ts_sensor_data():
-    return dict(CURRENT_SENSOR_DATA) if isinstance(CURRENT_SENSOR_DATA, dict) else {}
+    with TS_SHARED_STATE["lock"]:
+        data = TS_SHARED_STATE["sensor_data"] or TS_SHARED_STATE["last_valid_sensor_data"]
+        return dict(data) if isinstance(data, dict) else {}
 
 
 def _get_ts_decision_status():
-    return str(CURRENT_DECISION_STATUS or "UNKNOWN")
+    with TS_SHARED_STATE["lock"]:
+        return str(TS_SHARED_STATE["decision_status"] or "UNKNOWN")
 
 
 def _stop_timeseries_monitor_threads():
@@ -685,6 +751,9 @@ if st.sidebar.button(
     st.session_state.what_if_result = None
     st.session_state.what_if_sensor_data = None
     st.session_state.sensor_failure = None
+    st.session_state.last_error = None
+    st.session_state.last_valid_sensor_data = None
+    _update_ts_shared_state(reset=True)
 
     st.rerun()
 
@@ -736,6 +805,7 @@ sensor_data = read_sensor_sample()
 if isinstance(sensor_data, dict):
     CURRENT_SENSOR_DATA.clear()
     CURRENT_SENSOR_DATA.update(sensor_data)
+    _update_ts_shared_state(sensor_data=sensor_data)
 
 if sensor_data is not None:
 
@@ -746,6 +816,10 @@ if sensor_data is not None:
     )
 
 else:
+
+    if not CURRENT_SENSOR_DATA and isinstance(st.session_state.last_valid_sensor_data, dict):
+        CURRENT_SENSOR_DATA.update(st.session_state.last_valid_sensor_data)
+        _update_ts_shared_state(sensor_data=st.session_state.last_valid_sensor_data)
 
     if st.session_state.sensor_failure is None:
 
@@ -1524,6 +1598,7 @@ if decision is not None:
     )
 
     CURRENT_DECISION_STATUS = str(decision.get("overall_status", "UNKNOWN"))
+    _update_ts_shared_state(decision_status=CURRENT_DECISION_STATUS)
     st.subheader(
         decision["overall_status"]
     )

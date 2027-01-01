@@ -28,7 +28,7 @@ from models.real_inference import RealModelInference
 # SERIAL CONFIGURATION
 # ============================================================
 
-PORT = "COM11"
+PORT = os.environ.get("SOLARSENTINEL_PORT") or os.environ.get("SERIAL_PORT") or "COM10"
 BAUD_RATE = 115200
 SERIAL_TIMEOUT = 2
 
