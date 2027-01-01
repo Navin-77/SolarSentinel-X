@@ -7,26 +7,26 @@
     "EXTENDED_CRITERIA_397": 397,
     "REAL_300": 300
   },
-  "final_label_counts": {
+  "label_counts": {
     "Healthy": 248,
     "Warning": 237,
     "Critical": 212
   },
   "generation_stats": {
     "Healthy": {
-      "seed_pool_size": 50,
+      "seed_pool_size": 100,
       "generated_rows": 148,
-      "sampling_attempts": 148,
+      "sampling_attempts": 304,
       "rule_compliance_pct": 100.0
     },
     "Warning": {
-      "seed_pool_size": 53,
+      "seed_pool_size": 100,
       "generated_rows": 137,
-      "sampling_attempts": 137,
+      "sampling_attempts": 3664,
       "rule_compliance_pct": 100.0
     },
     "Critical": {
-      "seed_pool_size": 197,
+      "seed_pool_size": 100,
       "generated_rows": 112,
       "sampling_attempts": 112,
       "rule_compliance_pct": 100.0

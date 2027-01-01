@@ -93,11 +93,7 @@ def generate_class_samples(
 
         ts = ts + pd.Timedelta(minutes=1)
         candidate["Timestamp"] = ts.strftime("%Y-%m-%d %H:%M:%S")
-        candidate["System_Health"] = target_class
-        candidate["actual_label"] = target_class
-        candidate["criteria_label"] = target_class
-        candidate["final_label"] = target_class
-        candidate["label_source"] = "CRITERIA_EXTENDED"
+        candidate["label"] = target_class
         candidate["data_origin"] = "EXTENDED_CRITERIA_397"
         rows.append(candidate)
 
@@ -110,6 +106,9 @@ def main() -> None:
 
     rules = json.loads(RULES_JSON.read_text(encoding="utf-8"))
     base_df = pd.read_csv(RECONCILED_CSV)
+    drop_legacy = [c for c in ("System_Health", "actual_label", "criteria_label", "final_label", "label_source") if c in base_df.columns]
+    if drop_legacy:
+        base_df = base_df.drop(columns=drop_legacy)
     base_df["data_origin"] = "REAL_300"
 
     parsed_ts = pd.to_datetime(base_df["Timestamp"], errors="coerce")
@@ -122,10 +121,7 @@ def main() -> None:
     generation_stats = {}
 
     for cls_name, n_add in ADD_COUNTS.items():
-        # Prefer rows that already satisfy the criteria rule for target_class
-        pool = base_df[base_df["criteria_label"] == cls_name]
-        if pool.empty:
-            pool = base_df[base_df["final_label"] == cls_name]
+        pool = base_df[base_df["label"] == cls_name]
 
         gen_df, attempts = generate_class_samples(
             seed_pool=pool,
@@ -155,8 +151,8 @@ def main() -> None:
         "origin_counts": {
             str(k): int(v) for k, v in full_df["data_origin"].value_counts().items()
         },
-        "final_label_counts": {
-            str(k): int(v) for k, v in full_df["final_label"].value_counts().items()
+        "label_counts": {
+            str(k): int(v) for k, v in full_df["label"].value_counts().items()
         },
         "generation_stats": generation_stats,
     }

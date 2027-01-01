@@ -80,17 +80,14 @@ def main() -> None:
     if not SNAPSHOT_DATASET.exists():
         df.to_csv(SNAPSHOT_DATASET, index=False)
 
-    reconciled = df.copy()
-    reconciled["actual_label"] = reconciled["System_Health"].astype(str)
-    reconciled["criteria_label"] = reconciled.apply(
+    actual_series = df["System_Health"].astype(str)
+    criteria_series = df.apply(
         lambda r: evaluate_criteria_row(r, rules), axis=1
     )
-    agreed_mask = reconciled["criteria_label"] == reconciled["actual_label"]
-    reconciled["final_label"] = reconciled["actual_label"]
-    reconciled["label_source"] = agreed_mask.map(
-        {True: "AGREED", False: "ACTUAL_PRESERVED_MISMATCH"}
-    )
+    agreed_mask = criteria_series == actual_series
 
+    reconciled = df.drop(columns=["System_Health"]).copy()
+    reconciled["label"] = actual_series
     reconciled.to_csv(RECONCILED_DATASET, index=False)
 
     summary = {
@@ -101,20 +98,17 @@ def main() -> None:
         "agreed_count": int(agreed_mask.sum()),
         "mismatch_count": int((~agreed_mask).sum()),
         "label_source_counts": {
-            str(k): int(v)
-            for k, v in reconciled["label_source"].value_counts().items()
+            "AGREED": int(agreed_mask.sum()),
+            "ACTUAL_PRESERVED_MISMATCH": int((~agreed_mask).sum()),
         },
         "actual_label_counts": {
-            str(k): int(v)
-            for k, v in reconciled["actual_label"].value_counts().items()
+            str(k): int(v) for k, v in actual_series.value_counts().items()
         },
         "criteria_label_counts": {
-            str(k): int(v)
-            for k, v in reconciled["criteria_label"].value_counts().items()
+            str(k): int(v) for k, v in criteria_series.value_counts().items()
         },
         "final_label_counts": {
-            str(k): int(v)
-            for k, v in reconciled["final_label"].value_counts().items()
+            str(k): int(v) for k, v in reconciled["label"].value_counts().items()
         },
     }
     SUMMARY_JSON.write_text(json.dumps(summary, indent=2), encoding="utf-8")

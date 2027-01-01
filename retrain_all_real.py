@@ -107,8 +107,10 @@ def validate_dataset():
         "Battery_Voltage",
         "Battery_Current",
         "Battery_Power",
-        "System_Health",
     ]
+    label_col = "label" if "label" in df.columns else "System_Health"
+    if label_col not in df.columns:
+        required_features.append("label")
 
     missing = [col for col in required_features if col not in df.columns]
 
@@ -124,10 +126,10 @@ def validate_dataset():
     print(f"  Columns    : {len(df.columns)}")
 
     print("\nClass distribution:")
-    print(df["System_Health"].value_counts().to_dict())
+    print(df[label_col].value_counts().to_dict())
 
     required_classes = {"Healthy", "Warning", "Critical"}
-    actual_classes = set(df["System_Health"].dropna().unique())
+    actual_classes = set(df[label_col].dropna().unique())
 
     if not required_classes.issubset(actual_classes):
         print("\n❌ Required health classes are missing.")
@@ -135,7 +137,7 @@ def validate_dataset():
         print("Found   :", actual_classes)
         return False
 
-    numeric_columns = required_features[:-1]
+    numeric_columns = required_features[:10]
 
     numeric_ok = True
 
@@ -153,8 +155,8 @@ def validate_dataset():
     if not numeric_ok:
         return False
 
-    if df["System_Health"].isna().any():
-        print("\n❌ Missing System_Health labels found.")
+    if df[label_col].isna().any():
+        print(f"\n❌ Missing {label_col} labels found.")
         return False
 
     print("\n✅ Dataset validation successful.")

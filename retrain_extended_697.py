@@ -64,7 +64,7 @@ def build_origin_isolated_sequences(
             if len(part) < SEQ_LEN:
                 continue
             X_scaled = scaler.transform(part[FEATURES])
-            y_enc = encoder.transform(part["final_label"])
+            y_enc = encoder.transform(part["label"])
             for i in range(len(part) - SEQ_LEN + 1):
                 x_buf.append(X_scaled[i : i + SEQ_LEN])
                 y_buf.append(y_enc[i + SEQ_LEN - 1])
@@ -82,7 +82,7 @@ def main() -> None:
     df = pd.read_csv(DATASET_697)
 
     X = df[FEATURES]
-    y = df["final_label"].astype(str)
+    y = df["label"].astype(str)
     strat_key = df["data_origin"].astype(str) + "__" + y
 
     X_train, X_test, y_train, y_test = train_test_split(
