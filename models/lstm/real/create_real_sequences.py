@@ -23,7 +23,7 @@ DATA_PATH = os.path.join(
     BASE_DIR,
     "dataset",
     "real_training",
-    "real_sensor_dataset_reconciled.csv"
+    "real_sensor_dataset_697_extended.csv"
 )
 
 OUTPUT_DIR = os.path.join(

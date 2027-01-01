@@ -27,8 +27,8 @@
       "Critical": 212
     },
     "origin_counts": {
-      "EXTENDED_CRITERIA_397": 397,
-      "REAL_300": 300
+      "REAL_300": 300,
+      "EXTENDED_CRITERIA_397": 397
     },
     "random_forest": {
       "train_samples": 557,
@@ -41,18 +41,18 @@
     "lstm": {
       "train_sequences": 539,
       "test_sequences": 122,
-      "test_loss": 1.8508,
-      "test_accuracy": 0.7049,
-      "test_f1_macro": 0.7469
+      "test_loss": 0.001,
+      "test_accuracy": 1.0,
+      "test_f1_macro": 1.0
     },
     "autoencoder": {
       "healthy_train_samples": 198,
       "test_samples": 140,
-      "threshold": 0.112461,
-      "test_anomaly_rate_pct": 42.86,
-      "detection_accuracy_vs_non_healthy": 0.7571,
-      "test_recon_mean": 0.43449,
-      "test_recon_std": 0.631649
+      "threshold": 0.080829,
+      "test_anomaly_rate_pct": 66.43,
+      "detection_accuracy_vs_non_healthy": 0.9786,
+      "test_recon_mean": 0.505723,
+      "test_recon_std": 0.464957
     }
   }
 }

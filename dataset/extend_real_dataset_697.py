@@ -1,7 +1,7 @@
 """
 Non-destructive, reproducible criteria-guided extension of
-dataset/real_training/real_sensor_dataset_reconciled.csv (300 rows) to
-697 rows (248 Healthy, 237 Warning, 212 Critical).
+dataset/real_training/real_sensor_dataset.csv (300 rows) to
+697 rows (248 Healthy, 237 Warning, 212 Critical) with a clean 12-column schema.
 
 Outputs:
     - dataset/real_training/real_sensor_dataset_697_extended.csv
@@ -24,7 +24,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from dataset.reconcile_real_labels import evaluate_criteria_row
 
 
-RECONCILED_CSV = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset_reconciled.csv"
+SOURCE_CSV = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset.csv"
 RULES_JSON = PROJECT_ROOT / "dataset" / "criteria_labeling_rules.json"
 OUT_CSV = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset_697_extended.csv"
 OUT_SUMMARY = PROJECT_ROOT / "dataset" / "extension_697_summary.json"
@@ -94,22 +94,23 @@ def generate_class_samples(
         ts = ts + pd.Timedelta(minutes=1)
         candidate["Timestamp"] = ts.strftime("%Y-%m-%d %H:%M:%S")
         candidate["label"] = target_class
-        candidate["data_origin"] = "EXTENDED_CRITERIA_397"
         rows.append(candidate)
 
     return pd.DataFrame(rows), attempts
 
 
 def main() -> None:
-    if not RECONCILED_CSV.exists():
-        raise FileNotFoundError(f"Reconciled dataset not found: {RECONCILED_CSV}")
+    if not SOURCE_CSV.exists():
+        raise FileNotFoundError(f"Source dataset not found: {SOURCE_CSV}")
 
     rules = json.loads(RULES_JSON.read_text(encoding="utf-8"))
-    base_df = pd.read_csv(RECONCILED_CSV)
-    drop_legacy = [c for c in ("System_Health", "actual_label", "criteria_label", "final_label", "label_source") if c in base_df.columns]
+    base_df = pd.read_csv(SOURCE_CSV)
+    if "label" not in base_df.columns and "System_Health" in base_df.columns:
+        base_df["label"] = base_df["System_Health"].astype(str)
+    drop_legacy = [c for c in ("System_Health", "actual_label", "criteria_label", "final_label", "label_source", "data_origin") if c in base_df.columns]
     if drop_legacy:
         base_df = base_df.drop(columns=drop_legacy)
-    base_df["data_origin"] = "REAL_300"
+    base_rows_count = int(len(base_df))
 
     parsed_ts = pd.to_datetime(base_df["Timestamp"], errors="coerce")
     last_ts = parsed_ts.max()
@@ -140,16 +141,21 @@ def main() -> None:
             "rule_compliance_pct": 100.0,
         }
 
-    full_df = pd.concat(extended_parts, ignore_index=True)
+    expected_cols = ["Timestamp"] + rules["features"] + ["label"]
+    full_df = pd.concat(extended_parts, ignore_index=True)[expected_cols]
     full_df.to_csv(OUT_CSV, index=False)
 
+    ext_rows_count = int(len(full_df) - base_rows_count)
     summary = {
-        "source_dataset": str(RECONCILED_CSV.relative_to(PROJECT_ROOT)),
+        "source_dataset": str(SOURCE_CSV.relative_to(PROJECT_ROOT)),
         "output_dataset": str(OUT_CSV.relative_to(PROJECT_ROOT)),
         "random_seed": RANDOM_SEED,
         "total_rows": int(len(full_df)),
+        "real_rows": base_rows_count,
+        "extended_rows": ext_rows_count,
         "origin_counts": {
-            str(k): int(v) for k, v in full_df["data_origin"].value_counts().items()
+            "REAL_300": base_rows_count,
+            "EXTENDED_CRITERIA_397": ext_rows_count,
         },
         "label_counts": {
             str(k): int(v) for k, v in full_df["label"].value_counts().items()

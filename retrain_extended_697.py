@@ -23,6 +23,7 @@ from tensorflow.keras.layers import Dense, Dropout, Input, LSTM
 
 PROJECT_ROOT = Path(__file__).resolve().parents[0]
 DATASET_697 = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset_697_extended.csv"
+EXTENSION_SUMMARY = PROJECT_ROOT / "dataset" / "extension_697_summary.json"
 RECONCILED_SUMMARY = PROJECT_ROOT / "dataset" / "reconciliation_summary.json"
 OUT_DIR = PROJECT_ROOT / "models" / "extended_697"
 
@@ -46,16 +47,17 @@ def build_origin_isolated_sequences(
     df: pd.DataFrame,
     scaler: StandardScaler,
     encoder: LabelEncoder,
+    real_rows: int = 300,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
-    Build sliding sequences strictly within each (data_origin, split) block
+    Build sliding sequences strictly within each origin block (index-based)
     so no sequence crosses between REAL_300 and EXTENDED_CRITERIA_397 or train/test.
     """
     X_tr_seqs, y_tr_seqs = [], []
     X_te_seqs, y_te_seqs = [], []
 
-    for origin in ("REAL_300", "EXTENDED_CRITERIA_397"):
-        sub = df[df["data_origin"] == origin].reset_index(drop=True)
+    blocks = [df.iloc[:real_rows].reset_index(drop=True), df.iloc[real_rows:].reset_index(drop=True)]
+    for sub in blocks:
         split_idx = int(len(sub) * 0.80)
         for part, x_buf, y_buf in (
             (sub.iloc[:split_idx], X_tr_seqs, y_tr_seqs),
@@ -86,9 +88,15 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(DATASET_697)
 
+    ext_summary = {}
+    if EXTENSION_SUMMARY.exists():
+        ext_summary = json.loads(EXTENSION_SUMMARY.read_text(encoding="utf-8"))
+    real_rows = int(ext_summary.get("real_rows", 300))
+
     X = df[FEATURES]
     y = df["label"].astype(str)
-    strat_key = df["data_origin"].astype(str) + "__" + y
+    origin_tags = np.where(np.arange(len(df)) < real_rows, "REAL_300", "EXTENDED_CRITERIA_397")
+    strat_key = pd.Series(origin_tags, index=df.index) + "__" + y
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.20, random_state=RANDOM_STATE, stratify=strat_key
@@ -178,7 +186,7 @@ def main() -> None:
 
     # 3. LSTM (origin-isolated sequences)
     X_seq_tr, y_seq_tr, X_seq_te, y_seq_te = build_origin_isolated_sequences(
-        df, z_scaler, encoder
+        df, z_scaler, encoder, real_rows=real_rows
     )
     lstm_model = Sequential([
         Input(shape=(SEQ_LEN, len(FEATURES))),
@@ -227,7 +235,10 @@ def main() -> None:
         "extended_697": {
             "total_rows": int(len(df)),
             "class_counts": {str(k): int(v) for k, v in y.value_counts().items()},
-            "origin_counts": {str(k): int(v) for k, v in df["data_origin"].value_counts().items()},
+            "origin_counts": {
+                "REAL_300": int(real_rows),
+                "EXTENDED_CRITERIA_397": int(len(df) - real_rows),
+            },
             "random_forest": rf_metrics,
             "lstm": lstm_metrics,
             "autoencoder": ae_metrics,

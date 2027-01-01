@@ -12,7 +12,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
-DATASET = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset_reconciled.csv"
+DATASET = PROJECT_ROOT / "dataset" / "real_training" / "real_sensor_dataset_697_extended.csv"
 
 SCRIPTS = [
     (

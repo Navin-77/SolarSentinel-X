@@ -1,11 +1,13 @@
 {
-  "source_dataset": "dataset\\real_training\\real_sensor_dataset_reconciled.csv",
+  "source_dataset": "dataset\\real_training\\real_sensor_dataset.csv",
   "output_dataset": "dataset\\real_training\\real_sensor_dataset_697_extended.csv",
   "random_seed": 42,
   "total_rows": 697,
+  "real_rows": 300,
+  "extended_rows": 397,
   "origin_counts": {
-    "EXTENDED_CRITERIA_397": 397,
-    "REAL_300": 300
+    "REAL_300": 300,
+    "EXTENDED_CRITERIA_397": 397
   },
   "label_counts": {
     "Healthy": 248,
